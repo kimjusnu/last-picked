@@ -1,4 +1,4 @@
-import { PLANS, yearly } from '../shared/yearly.ts'
+import { PLANS, yearly, inRinggit } from '../shared/yearly.ts'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import json from '../shared/model.json' with { type: 'json' }
@@ -40,4 +40,10 @@ test('explains a weight in words', () => assert.ok(reasons(b, petFromInput({ Typ
 
 test('the three plans raise what the notebook and the write-up say', () => {
   assert.deepEqual((['Low', 'Middle', 'High'] as const).map((k) => Math.round(yearly(PLANS[k]).raised)), [6857, 28574, 89402])
+})
+
+test('the two shares on the Numbers page add up to the amount raised', () => {
+  assert.deepEqual((['Low', 'Middle', 'High'] as const).map((k) => inRinggit(yearly(PLANS[k]).raised)), [
+    { raised: 6857, rescuers: 5143, petfinder: 1714 }, { raised: 28574, rescuers: 21431, petfinder: 7143 }, { raised: 89402, rescuers: 67052, petfinder: 22350 },
+  ])
 })

@@ -21,6 +21,12 @@ export function yearly(p: Plan) {
   return { homes, food, policy, ...raised, raised: raised.families + raised.insurance + raised.visitors, brandCost: food + OFF_FIRST + OFF_MONTHLY * later, brandSales: BASKET * (1 + later) }
 }
 
+/** Whole ringgit for the page. Rounding each share alone can make them add up to one ringgit too many. */
+export function inRinggit(amount: number) {
+  const raised = Math.round(amount), rescuers = Math.round(amount * RESCUERS)
+  return { raised, rescuers, petfinder: raised - rescuers }
+}
+
 /** One year for a group of families: what comes in, what goes out, and what is left for PetFinder.my. */
 export function yearOf(perFamily: number, invited: number, joined: number) {
   const raised = joined * perFamily, rescuers = raised * RESCUERS

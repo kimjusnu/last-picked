@@ -2,8 +2,7 @@ import { Box, Button, Link, Slider, Stack, Typography } from '@mui/material'
 import { useState } from 'react'
 import type { Bundle } from '../../shared/model.ts'
 import { forecast, safeUses, usualMonth, type State } from '../../shared/promise.ts'
-import { RESCUER_PART } from '../../shared/rules.ts'
-import { PLANS, yearly, yearOf, type Plan } from '../../shared/yearly.ts'
+import { PLANS, yearly, yearOf, inRinggit, type Plan } from '../../shared/yearly.ts'
 import { Figure, Panel } from '../ui/parts.tsx'
 
 const ringgit = (x: number, d = 0) => `RM${x.toLocaleString('en-MY', { minimumFractionDigits: d, maximumFractionDigits: d })}`
@@ -20,7 +19,7 @@ function guaranteed(b: Bundle, homes: number, uses: number) {
 }
 
 export function Numbers({ bundle }: { bundle: Bundle }) {
-  const [plan, setPlan] = useState<Plan>(PLANS.Middle); const y = yearly(plan)
+  const [plan, setPlan] = useState<Plan>(PLANS.Middle); const y = yearly(plan), shown = inRinggit(y.raised)
   return (
     <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' }, alignItems: 'start' }}>
       <Panel title="What could this raise in a year?" note="One food brand and one insurance partner. Every number is our assumption, so change them">
@@ -28,10 +27,10 @@ export function Numbers({ bundle }: { bundle: Bundle }) {
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, columnGap: 3, rowGap: 0.5 }}>
           {DIALS.map(([k, label, max, step, show]) => <Box key={k}><Typography variant="body2">{label}: <b>{show(plan[k])}</b></Typography><Slider size="small" aria-label={label} value={plan[k]} min={0} max={max} step={step} onChange={(_, v) => setPlan({ ...plan, [k]: v as number })} /></Box>)}
         </Box>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1 }}><Figure label="Raised a year" value={ringgit(y.raised)} note={`${Math.round(y.homes).toLocaleString('en-MY')} new families`} /><Figure label="To rescuers" value={ringgit(y.raised * RESCUER_PART)} tone="good" /><Figure label="To PetFinder.my" value={ringgit(y.raised * (1 - RESCUER_PART))} /></Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1 }}><Figure label="Raised a year" value={ringgit(shown.raised)} note={`${Math.round(y.homes).toLocaleString('en-MY')} new families`} /><Figure label="To rescuers" value={ringgit(shown.rescuers)} tone="good" /><Figure label="To PetFinder.my" value={ringgit(shown.petfinder)} /></Box>
         <Typography variant="body2"><b>Where it comes from.</b> {ringgit(y.families)} from the food brand for families, {ringgit(y.insurance)} from insurance, and {ringgit(y.visitors)} from the food brand for visitors. No plan counts visitors, because nobody has tested that yet.</Typography>
         <Typography variant="body2"><b>What the brand gets.</b> It spends {ringgit(y.brandCost)} on each family in a year, discounts included. A family that spends RM60 in every month it stays buys {ringgit(y.brandSales)} of food.</Typography>
-        <Typography variant="body2"><b>What we would guarantee.</b> Only {guaranteed(bundle, 0, 0).toLocaleString('en-MY')} new customers in the first year, and about {guaranteed(bundle, 300, 45).toLocaleString('en-MY')} once each area has seen 300 homes. The rest is a forecast, and the brand pays only for families who come.</Typography>
+        <Typography variant="body2"><b>What we would guarantee.</b> Only {guaranteed(bundle, 0, 0).toLocaleString('en-MY')} new customers in the first year, and about {guaranteed(bundle, 300, 45).toLocaleString('en-MY')} once each area has seen 300 homes, if every month is an ordinary one. The rest is a forecast, and the brand pays only for families who come.</Typography>
         <RunningCost perFamily={y.food + y.policy} join={plan.join} />
       </Panel>
       <Sources />
