@@ -6,7 +6,7 @@ export const SAMPLE_PETS: Sample[] = [
   { name: 'Oyen', rescuer: 'Aina', traits: { Type: 2, Age: 24, Gender: 1, Breed1: 266, Color1: 3 } },
   { name: 'Tuah', rescuer: 'Farid', traits: { Type: 1, Age: 84, Gender: 1, Breed1: 307, Color1: 3, MaturitySize: 3 } },
   { name: 'Comel', rescuer: 'Siti', traits: { Type: 2, Age: 60, Gender: 2, Breed1: 266, Color1: 7 } },
-  { name: 'Bruno', rescuer: 'Mei', traits: { Type: 1, Age: 48, Gender: 2, Breed1: 307, Color1: 1 } },
+  { name: 'Bruno', rescuer: 'Mei', traits: { Type: 1, Age: 48, Gender: 1, Breed1: 307, Color1: 1 } },
 ]
 export const READY_PETS = ['Bruno', 'Mochi']
 

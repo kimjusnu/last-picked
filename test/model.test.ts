@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import json from '../shared/model.json' with { type: 'json' }
 import { chanceOfHome, shareWeight, type Bundle } from '../shared/model.ts'
-import { petFromInput, reasons, typicalPet } from '../shared/pets.ts'
+import { listed, petFromInput, reasons, typicalPet } from '../shared/pets.ts'
+import { SAMPLE_PETS } from '../server/samples.ts'
+import { FIRST_PET } from '../src/ui/petChoices.ts'
 import { forecast, safeUses, type Region, type State } from '../shared/promise.ts'
 
 const b = json as unknown as Bundle
@@ -46,4 +48,17 @@ test('the two shares on the Numbers page add up to the amount raised', () => {
   assert.deepEqual((['Low', 'Middle', 'High'] as const).map((k) => inRinggit(yearly(PLANS[k]).raised)), [
     { raised: 6857, rescuers: 5143, petfinder: 1714 }, { raised: 28574, rescuers: 21431, petfinder: 7143 }, { raised: 89402, rescuers: 67052, petfinder: 22350 },
   ])
+})
+
+test('the form asks for every trait the model uses, except extra breeds and colours', () => {
+  const asked = [...Object.keys(FIRST_PET), 'Breed2', 'Color2', 'Color3', 'PureBreed']
+  for (const species of Object.values(b.share.species)) assert.deepEqual(Object.keys(species.steps).filter((k) => !asked.includes(k)), [])
+})
+
+test('Bruno is male everywhere, as the film and the page call him, and a family can check it', () => {
+  const sample = petFromInput(SAMPLE_PETS.find((p) => p.name === 'Bruno')!.traits), form = petFromInput(FIRST_PET)
+  assert.deepEqual(sample, form)
+  assert.equal(sample.Gender, 1)
+  assert.equal(shareWeight(b, chanceOfHome(b, sample)).toFixed(2), '1.55')
+  assert.match(listed(sample), /\bmale\b/)
 })

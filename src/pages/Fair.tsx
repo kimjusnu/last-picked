@@ -6,7 +6,8 @@ import { petFromInput, reasons } from '../../shared/pets.ts'
 import { typicalShare, VOUCHERS } from '../../shared/rules.ts'
 import { Figure, Panel, rm } from '../ui/parts.tsx'
 import { PetFace } from '../ui/PetFace.tsx'
-import { FIRST_PET, PetFields } from '../ui/PetForm.tsx'
+import { FIRST_PET } from '../ui/petChoices.ts'
+import { PetFields } from '../ui/PetForm.tsx'
 
 type Way = 'flat' | 'model'
 const WAYS: Record<Way, string> = { flat: 'Same amount for every home', model: 'Weighed by our model' }

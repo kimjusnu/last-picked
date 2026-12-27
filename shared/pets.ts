@@ -46,7 +46,7 @@ const WORDS: Record<string, (p: Pet) => string> = {
 }
 
 /** What a listing claims, in the words a family can check. */
-export const listed = (p: Pet) => [p.Type === 1 ? 'dog' : 'cat', ...['Age', 'Breed1', 'MaturitySize', 'FurLength', 'Health'].map((k) => WORDS[k](p))].join(', ')
+export const listed = (p: Pet) => [p.Type === 1 ? 'dog' : 'cat', ...['Age', 'Gender', 'Breed1', 'MaturitySize', 'FurLength', 'Health'].map((k) => WORDS[k](p))].join(', ')
 
 /** The traits that move this pet's chance most, found by swapping each one for the typical value. */
 export function reasons(b: Bundle, pet: Pet, count = 2): { text: string; change: number }[] {

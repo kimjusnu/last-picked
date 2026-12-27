@@ -2,14 +2,9 @@ import { Box, Button, MenuItem, Slider, Stack, TextField, ToggleButton, ToggleBu
 import { useState } from 'react'
 import { ageText } from '../../shared/pets.ts'
 
-export type PetInput = { name: string; Type: number; Age: number; Breed1: number; MaturitySize: number; FurLength: number; Health: number; Color1: number }
-export const FIRST_PET: PetInput = { name: 'Bruno', Type: 1, Age: 48, Breed1: 307, MaturitySize: 2, FurLength: 1, Health: 1, Color1: 1 }
+import { CHOICES, FIRST_PET, type PetInput } from './petChoices.ts'
+
 const PURE: Record<number, number> = { 1: 141, 2: 266 }
-const CHOICES: [keyof PetInput, string, [number, string][]][] = [
-  ['MaturitySize', 'Size when grown', [[1, 'Small'], [2, 'Medium'], [3, 'Large'], [4, 'Extra large']]], ['FurLength', 'Fur', [[1, 'Short'], [2, 'Medium'], [3, 'Long']]],
-  ['Health', 'Health', [[1, 'Healthy'], [2, 'Minor injury'], [3, 'Serious injury']]],
-  ['Color1', 'Main colour', [[1, 'Black'], [2, 'Brown'], [3, 'Golden'], [4, 'Yellow'], [5, 'Cream'], [6, 'Grey'], [7, 'White']]],
-]
 const ages = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 24, 36, 48, 60, 84, 120]
 
 export function PetFields({ pet, onChange }: { pet: PetInput; onChange: (p: PetInput) => void }) {
@@ -20,7 +15,7 @@ export function PetFields({ pet, onChange }: { pet: PetInput; onChange: (p: PetI
       <Box><Typography id="age-label" variant="h3">Age: {ageText(pet.Age)}</Typography><Slider aria-labelledby="age-label" value={Math.max(ages.indexOf(pet.Age), 0)} min={0} max={ages.length - 1} onChange={(_, i) => set('Age', ages[i as number])} getAriaValueText={(i) => ageText(ages[i])} /></Box>
       <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
         <TextField select size="small" label="Breed" value={pet.Breed1 === 307 ? 0 : 1} onChange={(e) => set('Breed1', Number(e.target.value) ? PURE[pet.Type] : 307)}><MenuItem value={0}>Mixed</MenuItem><MenuItem value={1}>{pet.Type === 1 ? 'Labrador' : 'Domestic short hair'}</MenuItem></TextField>
-        {CHOICES.map(([k, label, options]) => <TextField key={k} select size="small" label={label} value={pet[k]} onChange={(e) => set(k, Number(e.target.value))}>{options.map(([v, text]) => <MenuItem key={v} value={v}>{text}</MenuItem>)}</TextField>)}
+        {CHOICES.map(([k, label, options]) => <TextField key={k} select size="small" label={label} value={pet[k]} onChange={(e) => set(k, Number(e.target.value))} sx={k === 'State' ? { gridColumn: '1 / -1' } : undefined}>{options.map(([v, text]) => <MenuItem key={v} value={v}>{text}</MenuItem>)}</TextField>)}
       </Box>
     </Stack>
   )
