@@ -1,0 +1,8 @@
+{
+  // To deploy your own copy, create a D1 database and put its id below.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "last-picked",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-09-21",
+  "d1_databases": [{ "binding": "DB", "database_name": "last-picked", "database_id": "00000000-0000-0000-0000-000000000000" }]
+}
